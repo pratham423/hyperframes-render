@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>HyperFrames cloud render — sample</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1a1a1a; }
+    .stack {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 40px; padding: 0 96px; text-align: center;
+    }
+    .kicker {
+      color: #4f8cff;
+      font-family: "Liberation Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 40px; font-weight: 700; line-height: 1.2;
+      letter-spacing: 0.28em; text-transform: uppercase; opacity: 0;
+    }
+    h1 {
+      margin: 0;
+      color: #ffffff;
+      font-family: "Liberation Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 132px; font-weight: 700; line-height: 1.04; letter-spacing: -0.02em;
+      opacity: 0;
+    }
+    .bar {
+      width: 180px; height: 8px; border-radius: 4px; background: #4f8cff;
+      transform: scaleX(0); transform-origin: center;
+    }
+    p {
+      margin: 0;
+      color: #b0b0b0;
+      font-family: "Liberation Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 48px; font-weight: 400; line-height: 1.4;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div
+    id="root"
+    data-composition-id="cloud-render"
+    data-width="1080"
+    data-height="1920"
+    data-start="0"
+    data-duration="4"
+    style="position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #1a1a1a"
+  >
+    <section
+      class="clip"
+      data-start="0"
+      data-duration="4"
+      data-track-index="1"
+      style="position: absolute; inset: 0"
+    >
+      <div class="stack">
+        <div class="kicker">HyperFrames &times; Cloud</div>
+        <h1>Rendered in<br>the cloud</h1>
+        <div class="bar"></div>
+        <p>No GPU. No card. Free.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to(".kicker", { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.2)
+        .to("h1", { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.45)
+        .to(".bar", { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 0.9)
+        .to("p", { opacity: 1, duration: 0.6, ease: "power2.out" }, 1.3)
+        .to(".stack", { y: -28, duration: 2.2, ease: "none" }, 1.3)
+        .to([".kicker", "h1", ".bar", "p"], { opacity: 0, duration: 0.6, ease: "power2.in", stagger: 0.05 }, 3.1);
+      window.__timelines["cloud-render"] = tl;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+name: Render HyperFrames video
+
+# Free cloud rendering on GitHub-hosted runners.
+#  - Public repo  -> unlimited free minutes (recommended).
+#  - Private repo -> 2,000 free minutes/month on the GitHub Free plan.
+# No payment method required: usage simply blocks once the free amount is spent.
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: Path to the HyperFrames project inside this repo
+        required: true
+        default: project
+      quality:
+        description: Render quality
+        type: choice
+        default: looks
+        options: [draft, standard, looks, delivery]
+      resolution:
+        description: Output resolution preset (must match the composition's aspect ratio)
+        type: choice
+        default: portrait
+        options:
+          - portrait
+          - square
+          - landscape
+          - portrait-1440p
+          - landscape-1440p
+          - portrait-4k
+          - square-4k
+          - landscape-4k
+      start:
+        description: Start second (blank = whole video)
+        required: false
+        default: ""
+      end:
+        description: End second (blank = whole video)
+        required: false
+        default: ""
+  push:
+    paths:
+      - "project/**"
+
+permissions:
+  contents: read
+
+# One render at a time per branch; do not cancel a render that is already running.
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PROJECT_DIR: ${{ github.event.inputs.project_dir || 'project' }}
+  QUALITY: ${{ github.event.inputs.quality || 'looks' }}
+  RESOLUTION: ${{ github.event.inputs.resolution || 'portrait' }}
+  START: ${{ github.event.inputs.start || '' }}
+  END: ${{ github.event.inputs.end || '' }}
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: System deps (FFmpeg)
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+
+      - name: Install HyperFrames and a headless browser
+        run: |
+          npm install -g hyperframes@latest
+          hyperframes --version
+          hyperframes browser ensure
+          hyperframes doctor || true
+
+      - name: Render
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          ARGS=(render "$PROJECT_DIR" -o out/video.mp4
+                --resolution "$RESOLUTION"
+                -q "$QUALITY"
+                --no-browser-gpu
+                --workers auto)
+          [ -n "$START" ] && ARGS+=(--start "$START")
+          [ -n "$END" ]   && ARGS+=(--end "$END")
+          echo "hyperframes ${ARGS[*]}"
+          hyperframes "${ARGS[@]}"
+          ls -lh out/video.mp4
+
+      - name: Upload the MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyperframes-video
+          path: out/video.mp4
+          retention-days: 14
+          if-no-files-found: error

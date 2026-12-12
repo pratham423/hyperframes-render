@@ -1,0 +1,13 @@
+# Rendered output
+out/
+renders/
+
+# Dependencies / caches
+node_modules/
+.hyperframes/
+.hf-cache/
+.hyperframes-cache/
+
+# Editor / OS noise
+.DS_Store
+*.log
