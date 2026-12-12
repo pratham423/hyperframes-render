@@ -13,6 +13,26 @@
 # omit it on a machine that really has one.
 set -euo pipefail
 
+# Keep render scratch (Chrome profiles, segmented-capture temps) on disk, not in a
+# RAM-backed /tmp. GitHub runners give ~7 GB RAM; a long render can otherwise OOM.
+# Override by exporting TMPDIR before running this script.
+export TMPDIR="${TMPDIR:-$HOME/.cache/hyperframes/tmp}"
+mkdir -p "$TMPDIR"
+
+# Resolve the hyperframes CLI. Codespaces installs it globally (`npm i -g hyperframes`)
+# so it is on PATH. Locally it may only exist behind the skill launcher — fall back to that.
+HF=(hyperframes)
+if ! command -v hyperframes >/dev/null 2>&1; then
+  LAUNCHER="$HOME/.agents/skills/hyperframes/scripts/plugin-cli.mjs"
+  if [ -f "$LAUNCHER" ]; then
+    HF=(node "$LAUNCHER")
+  else
+    echo "error: 'hyperframes' not on PATH and no skill launcher found at $LAUNCHER" >&2
+    echo "       install it with: npm i -g hyperframes@latest" >&2
+    exit 127
+  fi
+fi
+
 DIR="${1:-project}"
 shift || true
 mkdir -p out
@@ -26,7 +46,7 @@ ARGS=(render "$DIR"
 [ "${GPU:-0}" = "1" ] || ARGS+=(--no-browser-gpu)
 
 echo "hyperframes ${ARGS[*]} $*"
-hyperframes "${ARGS[@]}" "$@"
+"${HF[@]}" "${ARGS[@]}" "$@"
 
 echo
 ls -lh out/video.mp4
