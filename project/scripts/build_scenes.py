@@ -21,22 +21,22 @@ W, H = 1080, 1920
 
 # cue = nominal start, dur = slot length (consecutive slots overlap by XF so
 # the incoming scene's fade-in lands on top of the outgoing scene).
-# Timed to the trimmed Gemini VO: beat starts 0 / 8.0 / 23.6 / 37.4 / 48.2.
+# Timed to the trimmed recorded VO: beat starts 0.40, 6.90, 21.08, 36.07, 46.57.
 SCENES = [
     # id,      panel, cue,    dur,   move(scale0,scale1, x0,x1, y0,y1), glow(color@x,y), rain
-    ("s01", "01", 0.00, 3.55, (1.03, 1.11, 0, -12, 0, -6), "#ffb45a@42,62", True),
-    ("s02", "02", 3.00, 3.15, (1.06, 1.15, 6, -4, 0, -10), "#7fd4ff@58,58", False),
-    ("s03", "03", 5.60, 2.95, (1.05, 1.13, 0, 0, 8, -4), "#7fd4ff@50,45", False),
-    ("s04", "04", 8.00, 5.55, (1.05, 1.10, -14, 10, 0, -4), "#9fb6c8@55,40", False),
-    ("s05", "05", 13.00, 5.85, (1.04, 1.10, 10, -8, 0, -4), "#ffd9a0@62,55", False),
-    ("s06", "06", 18.30, 5.85, (1.05, 1.12, -4, 4, 0, -8), "#ffbf80@45,55", False),
-    ("s07", "07", 23.60, 4.95, (1.05, 1.14, 0, 0, 6, -6), "#63ff9b@50,45", False),
-    ("s08", "08", 28.00, 5.25, (1.08, 1.20, 0, -6, 6, -4), "#7fe0ff@50,42", False),
-    ("s09", "09", 32.70, 5.25, (1.05, 1.12, 0, 0, 4, -4), "#63ff9b@50,48", False),
-    ("s10", "10", 37.40, 5.75, (1.06, 1.13, -6, 6, 0, -4), "#ff5a5a@50,50", False),
-    ("s11", "11", 42.60, 6.15, (1.05, 1.11, 0, 0, 0, -6), "#6fa8ff@45,45", False),
-    ("s12", "12", 48.20, 9.05, (1.06, 1.16, 0, 0, 4, -6), "#ff4444@50,50", False),
-    ("s13", "02", 56.70, 3.30, (1.06, 1.13, 4, -2, 0, -6), "#7fd4ff@58,58", False),
+    ("s01", "01", 0.00, 2.81, (1.03, 1.11, 0, -12, 0, -6), "#ffb45a@42,62", True),
+    ("s02", "02", 2.26, 2.74, (1.06, 1.15, 6, -4, 0, -10), "#7fd4ff@58,58", False),
+    ("s03", "03", 4.45, 2.58, (1.05, 1.13, 0, 0, 8, -4), "#7fd4ff@50,45", False),
+    ("s04", "04", 6.48, 5.01, (1.05, 1.10, -14, 10, 0, -4), "#9fb6c8@55,40", False),
+    ("s05", "05", 10.94, 5.30, (1.04, 1.10, 10, -8, 0, -4), "#ffd9a0@62,55", False),
+    ("s06", "06", 15.69, 5.31, (1.05, 1.12, -4, 4, 0, -8), "#ffbf80@45,55", False),
+    ("s07", "07", 20.45, 5.20, (1.05, 1.14, 0, 0, 6, -6), "#63ff9b@50,45", False),
+    ("s08", "08", 25.10, 5.65, (1.08, 1.20, 0, -6, 6, -4), "#7fe0ff@50,42", False),
+    ("s09", "09", 30.20, 5.66, (1.05, 1.12, 0, 0, 4, -4), "#63ff9b@50,48", False),
+    ("s10", "10", 35.31, 5.68, (1.06, 1.13, -6, 6, 0, -4), "#ff5a5a@50,50", False),
+    ("s11", "11", 40.44, 6.00, (1.05, 1.11, 0, 0, 0, -6), "#6fa8ff@45,45", False),
+    ("s12", "12", 45.89, 10.37, (1.06, 1.16, 0, 0, 4, -6), "#ff4444@50,50", False),
+    ("s13", "02", 55.71, 4.29, (1.06, 1.13, 4, -2, 0, -6), "#7fd4ff@58,58", False),
 ]
 
 GRAIN = "assets/grain.png"
@@ -44,8 +44,8 @@ GRAIN = "assets/grain.png"
 # Where each VO beat begins in film time, and its length if the file is missing
 # (used only for a fallback). Real lengths are read from the audio files, so
 # swapping the narration for another voice needs no edit here.
-VO_START = [0.80, 8.50, 24.30, 38.10, 48.90]
-VO_FALLBACK = [6.25, 14.4, 12.52, 9.99, 10.85]
+VO_START = [0.40, 6.90, 21.08, 36.07, 46.57]
+VO_FALLBACK = [6.20, 13.88, 14.69, 10.20, 13.01]
 VO_DIR = "assets/audio/vo"
 
 
@@ -222,16 +222,16 @@ def index_html():
     audio = vo_lines + [
         audio_clip("music", "assets/audio/music.mp3", 0, 60, 26, vol=0.5, fade_in=2.5, fade_out=4),
         audio_clip("sfx-rain", "assets/audio/rain.wav", 0, 9, 22, vol=0.35, fade_in=1, fade_out=2),
-        audio_clip("sfx-t1", "assets/audio/tick.wav", 25.2, 0.06, 24, vol=0.35),
-        audio_clip("sfx-t2", "assets/audio/tick2.wav", 27.0, 0.06, 24, vol=0.35),
-        audio_clip("sfx-t3", "assets/audio/tick.wav", 28.8, 0.06, 24, vol=0.4),
-        audio_clip("sfx-t4", "assets/audio/tick2.wav", 30.6, 0.06, 24, vol=0.4),
-        audio_clip("sfx-t5", "assets/audio/tick.wav", 32.4, 0.06, 24, vol=0.45),
-        audio_clip("sfx-t6", "assets/audio/tick2.wav", 34.2, 0.06, 24, vol=0.45),
-        audio_clip("sfx-buzz1", "assets/audio/buzz.wav", 39.5, 1.3, 24, vol=0.5),
-        audio_clip("sfx-buzz2", "assets/audio/buzz.wav", 42.0, 1.3, 24, vol=0.5),
-        audio_clip("sfx-sting", "assets/audio/sting.wav", 54.8, 1.8, 24, vol=0.7),
-        audio_clip("sfx-thud", "assets/audio/thud.wav", 56.70, 1.0, 24, vol=0.8),
+        audio_clip("sfx-t1", "assets/audio/tick.wav", 22.06, 0.06, 24, vol=0.35),
+        audio_clip("sfx-t2", "assets/audio/tick2.wav", 24.01, 0.06, 24, vol=0.35),
+        audio_clip("sfx-t3", "assets/audio/tick.wav", 25.97, 0.06, 24, vol=0.4),
+        audio_clip("sfx-t4", "assets/audio/tick2.wav", 27.92, 0.06, 24, vol=0.4),
+        audio_clip("sfx-t5", "assets/audio/tick.wav", 29.88, 0.06, 24, vol=0.45),
+        audio_clip("sfx-t6", "assets/audio/tick2.wav", 31.83, 0.06, 24, vol=0.45),
+        audio_clip("sfx-buzz1", "assets/audio/buzz.wav", 37.43, 1.3, 24, vol=0.5),
+        audio_clip("sfx-buzz2", "assets/audio/buzz.wav", 39.86, 1.3, 24, vol=0.5),
+        audio_clip("sfx-sting", "assets/audio/sting.wav", 53.49, 1.8, 24, vol=0.7),
+        audio_clip("sfx-thud", "assets/audio/thud.wav", 55.71, 1.0, 24, vol=0.8),
     ]
 
     return f"""<!doctype html>

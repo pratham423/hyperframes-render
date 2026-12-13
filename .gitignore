@@ -27,3 +27,7 @@ project/assets/stills/p02_codecomposite.jpg
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Narration audio is not published (personal recording)
+project/assets/audio/vo/
+project/assets/voice/

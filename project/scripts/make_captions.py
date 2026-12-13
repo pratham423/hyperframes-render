@@ -23,7 +23,7 @@ PROJ = Path(__file__).resolve().parents[1]
 COMP = PROJ / "compositions"
 WHISPER = Path(os.environ.get("WHISPER_DIR", "/tmp/opencode/whisper"))
 
-VO_START = [0.80, 8.50, 24.30, 38.10, 48.90]          # beat mount times (index.html)
+VO_START = [0.40, 6.90, 21.08, 36.07, 46.57]          # beat mount times (index.html)
 ACCENT = ["#ffb45a", "#ffd9a0", "#63ff9b", "#7fe0ff", "#ff5a5a"]
 BASE = "#ece6d8"
 MAX_WORDS = 4                                          # words per cue before a forced break
@@ -139,7 +139,9 @@ CSS = """<template>
   <div id="root" data-composition-id="captions" data-width="@@W@@" data-height="@@H@@">
     <div id="cap-scrim"></div>
     <div id="cap-wrap">
-      <div id="caption-stage"></div>
+      <!-- Deliberate full-bleed overlay: the caption rail is sized for the frame,
+           not TikTok's right action rail (this cut is a YouTube Short). -->
+      <div id="caption-stage" data-layout-allow-safe-zone></div>
     </div>
   </div>
   <script>

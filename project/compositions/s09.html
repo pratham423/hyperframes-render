@@ -36,17 +36,18 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#s09-plate", { scale: 1.05, x: 0, y: 4 },
-        { scale: 1.12, x: 0, y: -4, duration: 5.25, ease: "sine.inOut" }, 0);
+        { scale: 1.12, x: 0, y: -4, duration: 5.66, ease: "sine.inOut" }, 0);
       tl.fromTo("#s09-stage", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
-      tl.fromTo("#s09-glow", {opacity:0.474}, {opacity:0.573, duration:0.583, ease:"sine.inOut"}, 0.0);
-      tl.fromTo("#s09-glow", {opacity:0.573}, {opacity:0.416, duration:0.584, ease:"sine.inOut", immediateRender:false}, 0.583);
-      tl.fromTo("#s09-glow", {opacity:0.416}, {opacity:0.443, duration:0.583, ease:"sine.inOut", immediateRender:false}, 1.167);
-      tl.fromTo("#s09-glow", {opacity:0.443}, {opacity:0.573, duration:0.583, ease:"sine.inOut", immediateRender:false}, 1.75);
-      tl.fromTo("#s09-glow", {opacity:0.573}, {opacity:0.44, duration:0.584, ease:"sine.inOut", immediateRender:false}, 2.333);
-      tl.fromTo("#s09-glow", {opacity:0.44}, {opacity:0.412, duration:0.583, ease:"sine.inOut", immediateRender:false}, 2.917);
-      tl.fromTo("#s09-glow", {opacity:0.412}, {opacity:0.544, duration:0.583, ease:"sine.inOut", immediateRender:false}, 3.5);
-      tl.fromTo("#s09-glow", {opacity:0.544}, {opacity:0.533, duration:0.584, ease:"sine.inOut", immediateRender:false}, 4.083);
-      tl.fromTo("#s09-glow", {opacity:0.533}, {opacity:0.403, duration:0.583, ease:"sine.inOut", immediateRender:false}, 4.667);
+      tl.fromTo("#s09-glow", {opacity:0.474}, {opacity:0.573, duration:0.566, ease:"sine.inOut"}, 0.0);
+      tl.fromTo("#s09-glow", {opacity:0.573}, {opacity:0.416, duration:0.566, ease:"sine.inOut", immediateRender:false}, 0.566);
+      tl.fromTo("#s09-glow", {opacity:0.416}, {opacity:0.443, duration:0.566, ease:"sine.inOut", immediateRender:false}, 1.132);
+      tl.fromTo("#s09-glow", {opacity:0.443}, {opacity:0.573, duration:0.566, ease:"sine.inOut", immediateRender:false}, 1.698);
+      tl.fromTo("#s09-glow", {opacity:0.573}, {opacity:0.44, duration:0.566, ease:"sine.inOut", immediateRender:false}, 2.264);
+      tl.fromTo("#s09-glow", {opacity:0.44}, {opacity:0.412, duration:0.566, ease:"sine.inOut", immediateRender:false}, 2.83);
+      tl.fromTo("#s09-glow", {opacity:0.412}, {opacity:0.544, duration:0.566, ease:"sine.inOut", immediateRender:false}, 3.396);
+      tl.fromTo("#s09-glow", {opacity:0.544}, {opacity:0.533, duration:0.566, ease:"sine.inOut", immediateRender:false}, 3.962);
+      tl.fromTo("#s09-glow", {opacity:0.533}, {opacity:0.403, duration:0.566, ease:"sine.inOut", immediateRender:false}, 4.528);
+      tl.fromTo("#s09-glow", {opacity:0.403}, {opacity:0.461, duration:0.566, ease:"sine.inOut", immediateRender:false}, 5.094);
       window.__timelines["s09"] = tl;
     })();
   </script>

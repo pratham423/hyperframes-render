@@ -36,15 +36,16 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#s13-plate", { scale: 1.06, x: 4, y: 0 },
-        { scale: 1.13, x: -2, y: -6, duration: 3.3, ease: "sine.inOut" }, 0);
+        { scale: 1.13, x: -2, y: -6, duration: 4.29, ease: "sine.inOut" }, 0);
       tl.fromTo("#s13-stage", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
-      tl.fromTo("#s13-glow", {opacity:0.463}, {opacity:0.525, duration:0.471, ease:"sine.inOut"}, 0.0);
-      tl.fromTo("#s13-glow", {opacity:0.525}, {opacity:0.408, duration:0.472, ease:"sine.inOut", immediateRender:false}, 0.471);
-      tl.fromTo("#s13-glow", {opacity:0.408}, {opacity:0.402, duration:0.471, ease:"sine.inOut", immediateRender:false}, 0.943);
-      tl.fromTo("#s13-glow", {opacity:0.402}, {opacity:0.533, duration:0.472, ease:"sine.inOut", immediateRender:false}, 1.414);
-      tl.fromTo("#s13-glow", {opacity:0.533}, {opacity:0.488, duration:0.471, ease:"sine.inOut", immediateRender:false}, 1.886);
-      tl.fromTo("#s13-glow", {opacity:0.488}, {opacity:0.404, duration:0.472, ease:"sine.inOut", immediateRender:false}, 2.357);
-      tl.fromTo("#s13-glow", {opacity:0.404}, {opacity:0.506, duration:0.471, ease:"sine.inOut", immediateRender:false}, 2.829);
+      tl.fromTo("#s13-glow", {opacity:0.463}, {opacity:0.525, duration:0.536, ease:"sine.inOut"}, 0.0);
+      tl.fromTo("#s13-glow", {opacity:0.525}, {opacity:0.408, duration:0.537, ease:"sine.inOut", immediateRender:false}, 0.536);
+      tl.fromTo("#s13-glow", {opacity:0.408}, {opacity:0.402, duration:0.536, ease:"sine.inOut", immediateRender:false}, 1.073);
+      tl.fromTo("#s13-glow", {opacity:0.402}, {opacity:0.533, duration:0.536, ease:"sine.inOut", immediateRender:false}, 1.609);
+      tl.fromTo("#s13-glow", {opacity:0.533}, {opacity:0.488, duration:0.536, ease:"sine.inOut", immediateRender:false}, 2.145);
+      tl.fromTo("#s13-glow", {opacity:0.488}, {opacity:0.404, duration:0.537, ease:"sine.inOut", immediateRender:false}, 2.681);
+      tl.fromTo("#s13-glow", {opacity:0.404}, {opacity:0.506, duration:0.536, ease:"sine.inOut", immediateRender:false}, 3.218);
+      tl.fromTo("#s13-glow", {opacity:0.506}, {opacity:0.49, duration:0.536, ease:"sine.inOut", immediateRender:false}, 3.754);
       window.__timelines["s13"] = tl;
     })();
   </script>

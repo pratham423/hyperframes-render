@@ -36,15 +36,15 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#s02-plate", { scale: 1.06, x: 6, y: 0 },
-        { scale: 1.15, x: -4, y: -10, duration: 3.15, ease: "sine.inOut" }, 0);
+        { scale: 1.15, x: -4, y: -10, duration: 2.74, ease: "sine.inOut" }, 0);
       tl.fromTo("#s02-stage", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
-      tl.fromTo("#s02-glow", {opacity:0.491}, {opacity:0.519, duration:0.45, ease:"sine.inOut"}, 0.0);
-      tl.fromTo("#s02-glow", {opacity:0.519}, {opacity:0.442, duration:0.45, ease:"sine.inOut", immediateRender:false}, 0.45);
-      tl.fromTo("#s02-glow", {opacity:0.442}, {opacity:0.452, duration:0.45, ease:"sine.inOut", immediateRender:false}, 0.9);
-      tl.fromTo("#s02-glow", {opacity:0.452}, {opacity:0.523, duration:0.45, ease:"sine.inOut", immediateRender:false}, 1.35);
-      tl.fromTo("#s02-glow", {opacity:0.523}, {opacity:0.491, duration:0.45, ease:"sine.inOut", immediateRender:false}, 1.8);
-      tl.fromTo("#s02-glow", {opacity:0.491}, {opacity:0.419, duration:0.45, ease:"sine.inOut", immediateRender:false}, 2.25);
-      tl.fromTo("#s02-glow", {opacity:0.419}, {opacity:0.519, duration:0.45, ease:"sine.inOut", immediateRender:false}, 2.7);
+      tl.fromTo("#s02-glow", {opacity:0.491}, {opacity:0.519, duration:0.391, ease:"sine.inOut"}, 0.0);
+      tl.fromTo("#s02-glow", {opacity:0.519}, {opacity:0.442, duration:0.392, ease:"sine.inOut", immediateRender:false}, 0.391);
+      tl.fromTo("#s02-glow", {opacity:0.442}, {opacity:0.452, duration:0.391, ease:"sine.inOut", immediateRender:false}, 0.783);
+      tl.fromTo("#s02-glow", {opacity:0.452}, {opacity:0.523, duration:0.392, ease:"sine.inOut", immediateRender:false}, 1.174);
+      tl.fromTo("#s02-glow", {opacity:0.523}, {opacity:0.491, duration:0.391, ease:"sine.inOut", immediateRender:false}, 1.566);
+      tl.fromTo("#s02-glow", {opacity:0.491}, {opacity:0.419, duration:0.392, ease:"sine.inOut", immediateRender:false}, 1.957);
+      tl.fromTo("#s02-glow", {opacity:0.419}, {opacity:0.519, duration:0.391, ease:"sine.inOut", immediateRender:false}, 2.349);
       window.__timelines["s02"] = tl;
     })();
   </script>

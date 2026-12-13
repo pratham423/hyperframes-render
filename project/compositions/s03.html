@@ -36,15 +36,14 @@
     (function () {
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#s03-plate", { scale: 1.05, x: 0, y: 8 },
-        { scale: 1.13, x: 0, y: -4, duration: 2.95, ease: "sine.inOut" }, 0);
+        { scale: 1.13, x: 0, y: -4, duration: 2.58, ease: "sine.inOut" }, 0);
       tl.fromTo("#s03-stage", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
-      tl.fromTo("#s03-glow", {opacity:0.474}, {opacity:0.541, duration:0.421, ease:"sine.inOut"}, 0.0);
-      tl.fromTo("#s03-glow", {opacity:0.541}, {opacity:0.409, duration:0.422, ease:"sine.inOut", immediateRender:false}, 0.421);
-      tl.fromTo("#s03-glow", {opacity:0.409}, {opacity:0.408, duration:0.421, ease:"sine.inOut", immediateRender:false}, 0.843);
-      tl.fromTo("#s03-glow", {opacity:0.408}, {opacity:0.547, duration:0.422, ease:"sine.inOut", immediateRender:false}, 1.264);
-      tl.fromTo("#s03-glow", {opacity:0.547}, {opacity:0.475, duration:0.421, ease:"sine.inOut", immediateRender:false}, 1.686);
-      tl.fromTo("#s03-glow", {opacity:0.475}, {opacity:0.409, duration:0.422, ease:"sine.inOut", immediateRender:false}, 2.107);
-      tl.fromTo("#s03-glow", {opacity:0.409}, {opacity:0.537, duration:0.421, ease:"sine.inOut", immediateRender:false}, 2.529);
+      tl.fromTo("#s03-glow", {opacity:0.474}, {opacity:0.541, duration:0.43, ease:"sine.inOut"}, 0.0);
+      tl.fromTo("#s03-glow", {opacity:0.541}, {opacity:0.409, duration:0.43, ease:"sine.inOut", immediateRender:false}, 0.43);
+      tl.fromTo("#s03-glow", {opacity:0.409}, {opacity:0.408, duration:0.43, ease:"sine.inOut", immediateRender:false}, 0.86);
+      tl.fromTo("#s03-glow", {opacity:0.408}, {opacity:0.547, duration:0.43, ease:"sine.inOut", immediateRender:false}, 1.29);
+      tl.fromTo("#s03-glow", {opacity:0.547}, {opacity:0.475, duration:0.43, ease:"sine.inOut", immediateRender:false}, 1.72);
+      tl.fromTo("#s03-glow", {opacity:0.475}, {opacity:0.409, duration:0.43, ease:"sine.inOut", immediateRender:false}, 2.15);
       window.__timelines["s03"] = tl;
     })();
   </script>
