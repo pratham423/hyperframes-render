@@ -19,3 +19,7 @@ node_modules/
 
 # Unwatermarked source plates only; raw (watermarked) originals stay local
 project/assets/stills/_raw/
+
+# Regenerated-plate working files (not build inputs)
+project/assets/stills/_pill/
+project/assets/stills/p02_codecomposite.jpg
