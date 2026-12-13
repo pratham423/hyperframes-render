@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s10-stage { position: absolute; inset: 0; opacity: 0.0; }
+    #s10-frame { position: absolute; inset: 0; overflow: hidden; }
+    #s10-plate {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      object-fit: cover; will-change: transform;
+    }
+    #s10-glow {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+      background: radial-gradient(58% 42% at 50% 50%, rgba(255,90,90,0.55) 0%,
+        rgba(255,90,90,0.2) 34%, rgba(255,90,90,0.0) 72%);
+    }
+    #s10-grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: .38; mix-blend-mode: overlay;
+      background-image: url("../assets/grain.png"); background-repeat: repeat; background-size: 512px 512px;
+    }
+    #s10-vig {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(120% 88% at 50% 44%, rgba(0,0,0,0) 36%,
+        rgba(0,0,0,.30) 72%, rgba(0,0,0,.62) 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="s10" data-width="1080" data-height="1920">
+    <div id="s10-stage">
+      <div id="s10-frame">
+        <img id="s10-plate" src="../assets/stills/p10.jpg" alt="" data-layout-allow-overflow>
+      </div>
+      <div id="s10-glow"></div>
+      <div id="s10-grain"></div>
+      <div id="s10-vig"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s10-plate", { scale: 1.06, x: -6, y: 0 },
+        { scale: 1.13, x: 6, y: -4, duration: 5.75, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s10-stage", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
+      tl.fromTo("#s10-glow", {opacity:0.454}, {opacity:0.545, duration:0.575, ease:"sine.inOut"}, 0.0);
+      tl.fromTo("#s10-glow", {opacity:0.545}, {opacity:0.401, duration:0.575, ease:"sine.inOut", immediateRender:false}, 0.575);
+      tl.fromTo("#s10-glow", {opacity:0.401}, {opacity:0.432, duration:0.575, ease:"sine.inOut", immediateRender:false}, 1.15);
+      tl.fromTo("#s10-glow", {opacity:0.432}, {opacity:0.573, duration:0.575, ease:"sine.inOut", immediateRender:false}, 1.725);
+      tl.fromTo("#s10-glow", {opacity:0.573}, {opacity:0.49, duration:0.575, ease:"sine.inOut", immediateRender:false}, 2.3);
+      tl.fromTo("#s10-glow", {opacity:0.49}, {opacity:0.402, duration:0.575, ease:"sine.inOut", immediateRender:false}, 2.875);
+      tl.fromTo("#s10-glow", {opacity:0.402}, {opacity:0.544, duration:0.575, ease:"sine.inOut", immediateRender:false}, 3.45);
+      tl.fromTo("#s10-glow", {opacity:0.544}, {opacity:0.529, duration:0.575, ease:"sine.inOut", immediateRender:false}, 4.025);
+      tl.fromTo("#s10-glow", {opacity:0.529}, {opacity:0.38, duration:0.575, ease:"sine.inOut", immediateRender:false}, 4.6);
+      tl.fromTo("#s10-glow", {opacity:0.38}, {opacity:0.46, duration:0.575, ease:"sine.inOut", immediateRender:false}, 5.175);
+      window.__timelines["s10"] = tl;
+    })();
+  </script>
+</template>

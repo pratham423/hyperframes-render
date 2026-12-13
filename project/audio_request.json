@@ -1,0 +1,32 @@
+{
+  "provider": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "lang": "en",
+  "style": "Calm, matter-of-fact, weary first-person narration. A middle-aged man quietly recounting his own death, no drama, no melodrama. Low and even. Steady, continuous, natural pace, close to normal speaking speed; do not draw sentences out and do not leave long gaps between them, only short natural breaths.",
+  "lines": [
+    {
+      "id": "beat1",
+      "text": "This is where they found me. The app says zero. Let me tell you how I got here."
+    },
+    {
+      "id": "beat2",
+      "text": "I had a job, a wife, a kid. Then I lost the job, and they kept the house running without me. They worked; I sat there. A man who can't provide, I believed, is a man nobody respects."
+    },
+    {
+      "id": "beat3",
+      "text": "So I found another way to earn. A guy from my old job had made his in a week. The first trade worked, two hundred became six while I slept. I went bigger. When I lost, I borrowed to cover it."
+    },
+    {
+      "id": "beat4",
+      "text": "The wins got smaller. The loans got bigger. Lenders started calling. I watched the screen at three in the morning like it owed me my name back."
+    },
+    {
+      "id": "beat5",
+      "text": "They wanted it all back by Friday. So I put everything into one last trade. For a minute I was up. Then the line went red. And then I was here. Zero."
+    }
+  ],
+  "bgm": {
+    "mode": "none"
+  }
+}

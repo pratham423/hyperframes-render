@@ -8,6 +8,14 @@ node_modules/
 .hf-cache/
 .hyperframes-cache/
 
+# Secrets — NEVER commit (public repo); holds GEMINI_API_KEY etc.
+.env
+.env.*
+!.env.example
+
 # Editor / OS noise
 .DS_Store
 *.log
+
+# Unwatermarked source plates only; raw (watermarked) originals stay local
+project/assets/stills/_raw/

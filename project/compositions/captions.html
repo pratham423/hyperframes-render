@@ -1,0 +1,77 @@
+<template>
+  <style>
+    @font-face { font-family:"Barlow SC"; font-weight:700; font-style:normal;
+      src:url("../assets/fonts/BarlowSemiCondensed-Bold.ttf") format("truetype"); }
+    @font-face { font-family:"Barlow SC"; font-weight:500; font-style:normal;
+      src:url("../assets/fonts/BarlowSemiCondensed-Medium.ttf") format("truetype"); }
+    #root { position:absolute; inset:0; overflow:visible; pointer-events:none; }
+    #cap-scrim {
+      position:absolute; left:90px; right:90px; bottom:520px; height:470px; pointer-events:none;
+      background: radial-gradient(50% 50% at 50% 52%, rgba(3,5,9,.50) 0%,
+        rgba(3,5,9,.26) 46%, rgba(3,5,9,0) 76%);
+    }
+    #cap-wrap {
+      position:absolute; left:88px; right:88px; bottom:672px; height:0; overflow:visible;
+    }
+    #caption-stage { position:absolute; left:0; right:0; bottom:0; }
+    .cap {
+      position:absolute; left:0; right:0; bottom:0; text-align:center; overflow:visible;
+      font-family:"Barlow SC", "DejaVu Sans", sans-serif; font-weight:700;
+      text-transform:uppercase; letter-spacing:.052em; line-height:1.04;
+      font-size:64px; color:#ece6d8;
+      text-shadow:0 3px 14px rgba(0,0,0,.82), 0 1px 2px rgba(0,0,0,.9);
+    }
+    .cap .w { display:inline-block; opacity:0; padding:0 .012em; }
+    .cap .rule {
+      display:block; width:112px; height:3px; margin:22px auto 0;
+      transform:scaleX(0); transform-origin:50% 50%;
+      background:linear-gradient(90deg, rgba(255,255,255,0), #ffffff, rgba(255,255,255,0));
+      filter:drop-shadow(0 0 6px rgba(0,0,0,.8));
+    }
+    .cap.big { font-size:100px; letter-spacing:.02em; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-scrim"></div>
+    <div id="cap-wrap">
+      <div id="caption-stage"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var BASE = "#ece6d8";
+      var GROUPS = [{"acc": "#ffb45a", "big": false, "start": 0.8, "exit": 1.7, "words": [{"w": "This", "t": 0.8, "e": 0.92}, {"w": "is", "t": 0.92, "e": 1.06}, {"w": "where", "t": 1.06, "e": 1.68}, {"w": "they", "t": 1.68, "e": 1.86}]}, {"acc": "#ffb45a", "big": false, "start": 1.86, "exit": 2.7, "words": [{"w": "found", "t": 1.86, "e": 2.18}, {"w": "me.", "t": 2.18, "e": 2.4}]}, {"acc": "#ffb45a", "big": false, "start": 3.16, "exit": 5.04, "words": [{"w": "The", "t": 3.16, "e": 3.18}, {"w": "app", "t": 3.18, "e": 3.38}, {"w": "says", "t": 3.38, "e": 3.82}, {"w": "zero.", "t": 3.82, "e": 4.74}]}, {"acc": "#ffb45a", "big": false, "start": 5.44, "exit": 5.82, "words": [{"w": "Let", "t": 5.44, "e": 5.58}, {"w": "me", "t": 5.58, "e": 5.66}, {"w": "tell", "t": 5.66, "e": 5.84}, {"w": "you", "t": 5.84, "e": 5.98}]}, {"acc": "#ffb45a", "big": false, "start": 5.98, "exit": 6.9, "words": [{"w": "how", "t": 5.98, "e": 6.12}, {"w": "I", "t": 6.12, "e": 6.2}, {"w": "got", "t": 6.2, "e": 6.32}, {"w": "here.", "t": 6.32, "e": 6.6}]}, {"acc": "#ffd9a0", "big": false, "start": 8.5, "exit": 9.3, "words": [{"w": "I", "t": 8.5, "e": 8.5}, {"w": "had", "t": 8.5, "e": 8.64}, {"w": "a", "t": 8.64, "e": 8.72}, {"w": "job,", "t": 8.72, "e": 9.02}]}, {"acc": "#ffd9a0", "big": false, "start": 9.46, "exit": 10.54, "words": [{"w": "a", "t": 9.46, "e": 10.0}, {"w": "wife,", "t": 10.0, "e": 10.24}]}, {"acc": "#ffd9a0", "big": false, "start": 10.84, "exit": 11.74, "words": [{"w": "a", "t": 10.84, "e": 11.18}, {"w": "kid.", "t": 11.18, "e": 11.44}]}, {"acc": "#ffd9a0", "big": false, "start": 12.24, "exit": 12.6, "words": [{"w": "Then", "t": 12.24, "e": 12.24}, {"w": "I", "t": 12.24, "e": 12.36}, {"w": "lost", "t": 12.36, "e": 12.58}, {"w": "the", "t": 12.58, "e": 12.76}]}, {"acc": "#ffd9a0", "big": false, "start": 12.76, "exit": 14.26, "words": [{"w": "job,", "t": 12.76, "e": 13.02}, {"w": "and", "t": 13.02, "e": 13.34}, {"w": "they", "t": 13.34, "e": 14.12}, {"w": "kept", "t": 14.12, "e": 14.42}]}, {"acc": "#ffd9a0", "big": false, "start": 14.42, "exit": 15.22, "words": [{"w": "the", "t": 14.42, "e": 14.6}, {"w": "house", "t": 14.6, "e": 14.8}, {"w": "running", "t": 14.8, "e": 15.08}, {"w": "without", "t": 15.08, "e": 15.38}]}, {"acc": "#ffd9a0", "big": false, "start": 15.38, "exit": 16.02, "words": [{"w": "me.", "t": 15.38, "e": 15.72}]}, {"acc": "#ffd9a0", "big": false, "start": 16.28, "exit": 16.94, "words": [{"w": "They", "t": 16.28, "e": 16.42}, {"w": "worked;", "t": 16.42, "e": 16.64}]}, {"acc": "#ffd9a0", "big": false, "start": 17.26, "exit": 18.6, "words": [{"w": "I", "t": 17.26, "e": 17.58}, {"w": "sat", "t": 17.58, "e": 17.82}, {"w": "there.", "t": 17.82, "e": 18.3}]}, {"acc": "#ffd9a0", "big": false, "start": 18.96, "exit": 19.3, "words": [{"w": "A", "t": 18.96, "e": 19.0}, {"w": "man", "t": 19.0, "e": 19.18}, {"w": "who", "t": 19.18, "e": 19.3}, {"w": "can't", "t": 19.38, "e": 19.46}]}, {"acc": "#ffd9a0", "big": false, "start": 19.46, "exit": 20.78, "words": [{"w": "provide,", "t": 19.46, "e": 19.8}, {"w": "I", "t": 20.08, "e": 20.18}, {"w": "believed,", "t": 20.18, "e": 20.48}]}, {"acc": "#ffd9a0", "big": false, "start": 21.2, "exit": 21.9, "words": [{"w": "is", "t": 21.2, "e": 21.3}, {"w": "a", "t": 21.3, "e": 21.54}, {"w": "man", "t": 21.54, "e": 21.74}, {"w": "nobody", "t": 21.74, "e": 22.06}]}, {"acc": "#ffd9a0", "big": false, "start": 22.06, "exit": 22.82, "words": [{"w": "respects.", "t": 22.06, "e": 22.52}]}, {"acc": "#63ff9b", "big": false, "start": 24.3, "exit": 25.38, "words": [{"w": "So", "t": 24.3, "e": 24.42}, {"w": "I", "t": 24.42, "e": 25.18}, {"w": "found", "t": 25.18, "e": 25.38}, {"w": "another", "t": 25.38, "e": 25.54}]}, {"acc": "#63ff9b", "big": false, "start": 25.54, "exit": 26.48, "words": [{"w": "way", "t": 25.54, "e": 25.9}, {"w": "to", "t": 25.9, "e": 25.98}, {"w": "earn.", "t": 25.98, "e": 26.18}]}, {"acc": "#63ff9b", "big": false, "start": 26.96, "exit": 27.38, "words": [{"w": "A", "t": 26.96, "e": 27.0}, {"w": "guy", "t": 27.0, "e": 27.18}, {"w": "from", "t": 27.18, "e": 27.38}, {"w": "my", "t": 27.38, "e": 27.54}]}, {"acc": "#63ff9b", "big": false, "start": 27.54, "exit": 28.24, "words": [{"w": "old", "t": 27.54, "e": 27.66}, {"w": "job", "t": 27.66, "e": 27.98}, {"w": "had", "t": 27.98, "e": 28.16}, {"w": "made", "t": 28.16, "e": 28.4}]}, {"acc": "#63ff9b", "big": false, "start": 28.4, "exit": 29.3, "words": [{"w": "his", "t": 28.4, "e": 28.62}, {"w": "in", "t": 28.62, "e": 28.74}, {"w": "a", "t": 28.74, "e": 28.82}, {"w": "week.", "t": 28.82, "e": 29.0}]}, {"acc": "#63ff9b", "big": false, "start": 29.68, "exit": 30.62, "words": [{"w": "The", "t": 29.68, "e": 29.76}, {"w": "first", "t": 29.76, "e": 29.94}, {"w": "trade", "t": 29.94, "e": 30.2}, {"w": "worked,", "t": 30.2, "e": 30.5}]}, {"acc": "#63ff9b", "big": false, "start": 30.78, "exit": 32.08, "words": [{"w": "two", "t": 30.78, "e": 31.06}, {"w": "hundred", "t": 31.06, "e": 31.34}, {"w": "became", "t": 31.34, "e": 31.8}, {"w": "six", "t": 31.8, "e": 32.24}]}, {"acc": "#63ff9b", "big": false, "start": 32.24, "exit": 33.38, "words": [{"w": "while", "t": 32.24, "e": 32.68}, {"w": "I", "t": 32.68, "e": 32.84}, {"w": "slept.", "t": 32.84, "e": 33.08}]}, {"acc": "#63ff9b", "big": false, "start": 33.72, "exit": 34.38, "words": [{"w": "I", "t": 33.72, "e": 33.72}, {"w": "went", "t": 33.72, "e": 33.84}, {"w": "bigger.", "t": 33.84, "e": 34.08}]}, {"acc": "#63ff9b", "big": false, "start": 34.68, "exit": 35.42, "words": [{"w": "When", "t": 34.68, "e": 34.82}, {"w": "I", "t": 34.82, "e": 34.92}, {"w": "lost,", "t": 34.92, "e": 35.12}]}, {"acc": "#63ff9b", "big": false, "start": 35.94, "exit": 36.48, "words": [{"w": "I", "t": 35.94, "e": 35.96}, {"w": "borrowed", "t": 35.96, "e": 36.14}, {"w": "to", "t": 36.14, "e": 36.36}, {"w": "cover", "t": 36.36, "e": 36.64}]}, {"acc": "#63ff9b", "big": false, "start": 36.64, "exit": 37.1, "words": [{"w": "it.", "t": 36.64, "e": 36.8}]}, {"acc": "#7fe0ff", "big": false, "start": 38.1, "exit": 39.68, "words": [{"w": "The", "t": 38.1, "e": 38.4}, {"w": "wins", "t": 38.425, "e": 38.45}, {"w": "got", "t": 38.4, "e": 38.68}, {"w": "smaller.", "t": 38.68, "e": 39.38}]}, {"acc": "#7fe0ff", "big": false, "start": 40.22, "exit": 41.62, "words": [{"w": "The", "t": 40.22, "e": 40.38}, {"w": "loans", "t": 40.38, "e": 40.6}, {"w": "got", "t": 40.6, "e": 40.98}, {"w": "bigger.", "t": 40.98, "e": 41.32}]}, {"acc": "#7fe0ff", "big": false, "start": 42.38, "exit": 43.5, "words": [{"w": "Lenders", "t": 42.38, "e": 42.38}, {"w": "started", "t": 42.38, "e": 42.78}, {"w": "calling.", "t": 42.78, "e": 43.2}]}, {"acc": "#7fe0ff", "big": false, "start": 44.06, "exit": 44.62, "words": [{"w": "I", "t": 44.06, "e": 44.1}, {"w": "watched", "t": 44.1, "e": 44.3}, {"w": "the", "t": 44.3, "e": 44.46}, {"w": "screen", "t": 44.46, "e": 44.78}]}, {"acc": "#7fe0ff", "big": false, "start": 44.78, "exit": 45.34, "words": [{"w": "at", "t": 44.78, "e": 45.0}, {"w": "three", "t": 45.12, "e": 45.24}, {"w": "in", "t": 45.24, "e": 45.44}, {"w": "the", "t": 45.44, "e": 45.5}]}, {"acc": "#7fe0ff", "big": false, "start": 45.5, "exit": 46.64, "words": [{"w": "morning", "t": 45.5, "e": 45.8}, {"w": "like", "t": 45.8, "e": 46.24}, {"w": "it", "t": 46.24, "e": 46.38}, {"w": "owed", "t": 46.38, "e": 46.8}]}, {"acc": "#7fe0ff", "big": false, "start": 46.8, "exit": 48.08, "words": [{"w": "me", "t": 46.8, "e": 47.02}, {"w": "my", "t": 47.02, "e": 47.22}, {"w": "name", "t": 47.22, "e": 47.52}, {"w": "back.", "t": 47.52, "e": 47.78}]}, {"acc": "#ff5a5a", "big": false, "start": 48.9, "exit": 49.46, "words": [{"w": "They", "t": 48.9, "e": 48.96}, {"w": "wanted", "t": 48.96, "e": 49.2}, {"w": "it", "t": 49.2, "e": 49.44}, {"w": "all", "t": 49.44, "e": 49.62}]}, {"acc": "#ff5a5a", "big": false, "start": 49.62, "exit": 50.84, "words": [{"w": "back", "t": 49.62, "e": 49.92}, {"w": "by", "t": 49.92, "e": 50.2}, {"w": "Friday.", "t": 50.2, "e": 50.54}]}, {"acc": "#ff5a5a", "big": false, "start": 51.44, "exit": 52.46, "words": [{"w": "So", "t": 51.44, "e": 51.5}, {"w": "I", "t": 51.5, "e": 52.1}, {"w": "put", "t": 52.1, "e": 52.34}, {"w": "everything", "t": 52.34, "e": 52.62}]}, {"acc": "#ff5a5a", "big": false, "start": 52.62, "exit": 54.24, "words": [{"w": "into", "t": 52.62, "e": 53.1}, {"w": "one", "t": 53.1, "e": 53.3}, {"w": "last", "t": 53.3, "e": 53.58}, {"w": "trade.", "t": 53.58, "e": 53.94}]}, {"acc": "#ff5a5a", "big": false, "start": 54.82, "exit": 55.16, "words": [{"w": "For", "t": 54.82, "e": 54.84}, {"w": "a", "t": 54.84, "e": 54.88}, {"w": "minute", "t": 54.88, "e": 55.1}, {"w": "I", "t": 55.16, "e": 55.32}]}, {"acc": "#ff5a5a", "big": false, "start": 55.32, "exit": 55.82, "words": [{"w": "was", "t": 55.32, "e": 55.42}, {"w": "up.", "t": 55.42, "e": 55.66}]}, {"acc": "#ff5a5a", "big": false, "start": 55.98, "exit": 56.7, "words": [{"w": "Then", "t": 55.98, "e": 56.3}, {"w": "the", "t": 56.3, "e": 56.42}, {"w": "line", "t": 56.42, "e": 56.64}, {"w": "went", "t": 56.64, "e": 56.86}]}, {"acc": "#ff5a5a", "big": false, "start": 56.86, "exit": 57.38, "words": [{"w": "red.", "t": 56.86, "e": 57.08}]}, {"acc": "#ff5a5a", "big": false, "start": 57.7, "exit": 58.18, "words": [{"w": "And", "t": 57.7, "e": 57.94}, {"w": "then", "t": 57.94, "e": 58.06}, {"w": "I", "t": 58.06, "e": 58.18}, {"w": "was", "t": 58.18, "e": 58.34}]}, {"acc": "#ff5a5a", "big": true, "start": 58.34, "exit": 58.96, "words": [{"w": "here.", "t": 58.34, "e": 58.6}]}, {"acc": "#ff5a5a", "big": true, "start": 59.12, "exit": 59.86, "words": [{"w": "Zero.", "t": 59.12, "e": 59.42}]}];
+      var stage = document.getElementById("caption-stage");
+      GROUPS.forEach(function (g, gi) {
+        var d = document.createElement("div");
+        d.className = "cap" + (g.big ? " big" : "");
+        d.id = "capc" + gi;
+        g.words.forEach(function (w, j) {
+          var s = document.createElement("span");
+          s.className = "w"; s.id = d.id + "-w" + j; s.textContent = w.w;
+          d.appendChild(s);
+          if (j < g.words.length - 1) d.appendChild(document.createTextNode(" "));
+        });
+        var r = document.createElement("span");
+        r.className = "rule"; r.id = d.id + "-r";
+        d.appendChild(r);
+        stage.appendChild(d);
+      });
+      var tl = gsap.timeline({ paused: true });
+      GROUPS.forEach(function (g, gi) {
+        var id = "#capc" + gi;
+        tl.fromTo(id + "-r", { scaleX: 0 },
+          { scaleX: 1, duration: 0.4, ease: "power3.out" }, g.start);
+        g.words.forEach(function (w, j) {
+          tl.fromTo(id + "-w" + j, { opacity: 0, y: 18, filter: "blur(9px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.26, ease: "power3.out" }, w.t);
+          tl.set(id + "-w" + j, { color: g.acc }, w.t);
+          tl.set(id + "-w" + j, { color: BASE },
+            j + 1 < g.words.length ? g.words[j + 1].t : w.e + 0.5);
+        });
+        tl.to(id, { opacity: 0, duration: 0.12, ease: "power2.in" }, g.exit);
+        tl.set(id, { opacity: 0, visibility: "hidden" }, g.exit + 0.12);
+      });
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>

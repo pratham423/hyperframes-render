@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s06-stage { position: absolute; inset: 0; opacity: 0.0; }
+    #s06-frame { position: absolute; inset: 0; overflow: hidden; }
+    #s06-plate {
+      position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+      object-fit: cover; will-change: transform;
+    }
+    #s06-glow {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+      background: radial-gradient(58% 42% at 45% 55%, rgba(255,191,128,0.55) 0%,
+        rgba(255,191,128,0.2) 34%, rgba(255,191,128,0.0) 72%);
+    }
+    #s06-grain {
+      position: absolute; inset: 0; pointer-events: none; opacity: .38; mix-blend-mode: overlay;
+      background-image: url("../assets/grain.png"); background-repeat: repeat; background-size: 512px 512px;
+    }
+    #s06-vig {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(120% 88% at 50% 44%, rgba(0,0,0,0) 36%,
+        rgba(0,0,0,.30) 72%, rgba(0,0,0,.62) 100%);
+    }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1080" data-height="1920">
+    <div id="s06-stage">
+      <div id="s06-frame">
+        <img id="s06-plate" src="../assets/stills/p06.jpg" alt="" data-layout-allow-overflow>
+      </div>
+      <div id="s06-glow"></div>
+      <div id="s06-grain"></div>
+      <div id="s06-vig"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#s06-plate", { scale: 1.05, x: -4, y: 0 },
+        { scale: 1.12, x: 4, y: -8, duration: 5.85, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s06-stage", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, 0);
+      tl.fromTo("#s06-glow", {opacity:0.472}, {opacity:0.57, duration:0.585, ease:"sine.inOut"}, 0.0);
+      tl.fromTo("#s06-glow", {opacity:0.57}, {opacity:0.428, duration:0.585, ease:"sine.inOut", immediateRender:false}, 0.585);
+      tl.fromTo("#s06-glow", {opacity:0.428}, {opacity:0.453, duration:0.585, ease:"sine.inOut", immediateRender:false}, 1.17);
+      tl.fromTo("#s06-glow", {opacity:0.453}, {opacity:0.552, duration:0.585, ease:"sine.inOut", immediateRender:false}, 1.755);
+      tl.fromTo("#s06-glow", {opacity:0.552}, {opacity:0.497, duration:0.585, ease:"sine.inOut", immediateRender:false}, 2.34);
+      tl.fromTo("#s06-glow", {opacity:0.497}, {opacity:0.394, duration:0.585, ease:"sine.inOut", immediateRender:false}, 2.925);
+      tl.fromTo("#s06-glow", {opacity:0.394}, {opacity:0.534, duration:0.585, ease:"sine.inOut", immediateRender:false}, 3.51);
+      tl.fromTo("#s06-glow", {opacity:0.534}, {opacity:0.51, duration:0.585, ease:"sine.inOut", immediateRender:false}, 4.095);
+      tl.fromTo("#s06-glow", {opacity:0.51}, {opacity:0.402, duration:0.585, ease:"sine.inOut", immediateRender:false}, 4.68);
+      tl.fromTo("#s06-glow", {opacity:0.402}, {opacity:0.474, duration:0.585, ease:"sine.inOut", immediateRender:false}, 5.265);
+      window.__timelines["s06"] = tl;
+    })();
+  </script>
+</template>
