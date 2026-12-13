@@ -23,3 +23,7 @@ project/assets/stills/_raw/
 # Regenerated-plate working files (not build inputs)
 project/assets/stills/_pill/
 project/assets/stills/p02_codecomposite.jpg
+
+# Python bytecode
+__pycache__/
+*.pyc
